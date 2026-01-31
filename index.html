@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>NEXTATION – Past Continuous (Was/Were + Verb-ing)</title>
+  <style>
+    :root {
+      /* NEXTATION WEBSITE — COLOUR SYSTEM (from your PDF) */
+      --bg-main: #02030b; /* Page background */
+      --bg-gradient: radial-gradient(circle at top, #1c1f3b 0%, #050716 45%, #02030b 100%);
+      /* Surfaces / Cards */
+      --card-bg: rgba(15, 18, 40, 0.92);        /* Lesson panels */
+      --card-soft-bg: rgba(18, 21, 50, 0.88);   /* Tab cards and navigation buttons */
+      /* Neon accents */
+      --accent-cyan: #4ef2ff;   /* Cyan highlight around edges */
+      --accent-pink: #ff2f92;   /* Magenta highlight for buttons */
+      --accent-green: #4dff9b;  /* Success / tab completed mark */
+      --accent-yello: #ffe25f;  /* Accent blended in text gradients */
+      --accent-purple: #aa5dff; /* Hover glows and edges */
+      /* Text and borders */
+      --muted: rgba(255,255,255,0.65);
+      --border-glow: rgba(120,120,255,0.45);
+      /* Shadows */
+      --shadow-strong: 0 0 36px rgba(130,80,255,0.6);
+      --shadow-soft: 0 0 20px rgba(0,0,0,0.65);
+      /* Radii and transitions */
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --transition-fast: 0.18s ease-out;
+      --transition-med: 0.28s ease-out;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:var(--bg-gradient);
+      color:#fff;
+      min-height:100vh;
+      padding:32px 24px; /* Increased padding for more overall space */
+      display:flex;
+      justify-content:center;
+      line-height:1.8; /* Increased line height for better readability */
+    }
+    .app{max-width:1100px;width:100%;}
+
+    /* HEADER */
+    .neon-header{
+      position:relative;
+      padding:22px 24px 18px;
+      border-radius:var(--radius-lg);
+      background:rgba(3,5,20,0.9);
+      box-shadow:var(--shadow-soft);
+      border:1px solid var(--border-glow);
+      margin-bottom:32px; /* Increased margin-bottom */
+      overflow:hidden;
+    }
+    .neon-header::before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      background:linear-gradient(90deg,#00f5ff,#ff2f92,#ffe25f,#4dff9b);
+      opacity:0.5;
+      mix-blend-mode:screen;
+      pointer-events:none;
+      z-index:-1;
+    }
+    .header-main{display:flex;align-items:center;gap:20px;margin-bottom:12px;} /* Increased gap and margin */
+    .teacher-orb{
+      width:68px;height:68px;border-radius:50%;
+      background:radial-gradient(circle,#ffffff 0%,#00fff0 35%,#ff2f92 70%,#02030b 100%);
+      box-shadow:0 0 24px rgba(0,255,255,0.7),0 0 32px rgba(255,0,160,0.55);
+      flex-shrink:0;
+    }
+    .brand-title{
+      font-size:1.45rem;
+      background:linear-gradient(90deg,#4ef2ff,#ff2f92);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      font-weight:700;
+      letter-spacing:0.06em;
+      text-transform:uppercase;
+      margin-bottom:6px; /* Increased margin */
+    }
+    .brand-sub{
+      color:var(--muted);
+      font-size:0.95rem;
+      margin-top:4px; /* Increased margin */
+    }
+    .lesson-title{
+      margin-top:18px; /* Increased margin */
+      font-size:1.35rem; /* Slightly larger for emphasis */
+      color:var(--accent-cyan);
+      text-shadow:0 0 12px rgba(78,242,255,0.5);
+    }
+
+    .controls-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px; /* Increased gap */
+      margin-top:18px; /* Increased margin */
+      font-size:0.9rem;
+    }
+    .small-btn{
+      padding:8px 14px; /* Slightly larger padding */
+      border-radius:999px;
+      border:1px dashed rgba(255,255,255,0.35);
+      background:transparent;
+      color:#fff;
+      cursor:pointer;
+      font-size:0.85rem; /* Slightly larger font */
+      display:inline-flex;
+      align-items:center;
+      gap:8px; /* Increased gap */
+      transition:all var(--transition-fast);
+    }
+    .small-btn:hover{
+      border-color:var(--accent-cyan);
+      box-shadow:0 0 16px rgba(78,242,255,0.5);
+      background:rgba(4,10,40,0.9);
+    }
+
+    /* TABS */
+    .tabs{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px; /* Increased gap */
+      margin-bottom:28px; /* Increased margin */
+      justify-content:center;
+    }
+    .tab{
+      padding:10px 18px; /* Increased padding */
+      border-radius:var(--radius-md);
+      background:radial-gradient(circle at top, rgba(255,255,255,0.09), rgba(7,10,28,0.96));
+      border:1px solid rgba(130,140,200,0.4);
+      color:rgba(255,255,255,0.8);
+      cursor:pointer;
+      font-size:0.95rem; /* Slightly larger font */
+      font-weight:500;
+      transition:all var(--transition-fast);
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      gap:8px; /* Gap for emoji/icon */
+    }
+    .tab:hover{
+      border-color:var(--accent-purple); /* Changed to purple for consistency with PDF */
+      box-shadow:0 0 20px rgba(120,120,255,0.35);
+      color:white;
+    }
+    .tab.active{
+      background:radial-gradient(circle at top, rgba(255,255,255,0.15), rgba(21,13,51,0.98));
+      border-color:var(--accent-green);
+      box-shadow:0 0 24px rgba(79,255,204,0.55);
+      color:white;
+      font-weight:600;
+    }
+    .tab.completed::after{
+      content:'✅';
+      position:absolute;
+      top:4px;
+      right:4px;
+      font-size:0.7em;
+      opacity:0.8;
+    }
+
+    /* MAIN CONTENT PANELS */
+    .card-inner{
+      background:linear-gradient(135deg, rgba(13,16,40,0.98), rgba(6,9,28,0.95));
+      border:1px solid rgba(100,110,180,0.3);
+      border-radius:var(--radius-lg);
+      padding:32px; /* Increased padding */
+      box-shadow:var(--shadow-strong);
+      margin-bottom:28px; /* Increased margin */
+      display:none; /* Hidden by default, shown by JS */
+      flex-direction:column;
+      gap:24px; /* Increased gap between sections */
+    }
+
+    .section-title{
+      font-size:1.6rem; /* Slightly larger */
+      font-weight:700;
+      color:var(--accent-yello);
+      text-shadow:0 0 10px rgba(255,226,95,0.4);
+      margin-bottom:16px; /* Increased margin */
+      line-height:1.3;
+    }
+    .section-sub{
+      font-size:1.1rem; /* Slightly larger */
+      color:var(--accent-cyan);
+      margin-bottom:18px; /* Increased margin */
+      line-height:1.5;
+    }
+    .sub-title{
+      font-size:1.25rem; /* Slightly larger */
+      font-weight:600;
+      color:var(--accent-purple);
+      margin-top:24px; /* Increased margin */
+      margin-bottom:12px; /* Increased margin */
+      line-height:1.4;
+    }
+    .content-block{
+      margin-bottom:20px; /* Increased margin */
+    }
+    .content-block p, .content-block ul, .content-block ol {
+      margin-bottom:16px; /* Increased margin */
+    }
+    .content-block ul, .content-block ol {
+      padding-left:28px; /* Increased padding */
+    }
+    .content-block li {
+      margin-bottom:8px; /* Increased margin */
+    }
+
+    .example-en{
+      font-size:1.3rem; /* Slightly larger */
+      font-weight:700;
+      color:var(--accent-cyan);
+      text-shadow:0 0 8px rgba(78,242,255,0.3);
+      margin-bottom:12px; /* Increased margin */
+      display:flex;
+      align-items:center;
+      gap:10px; /* Gap for speaker icon */
+    }
+    .example-pt{
+      font-size:1.1rem; /* Slightly larger */
+      color:var(--muted);
+      margin-bottom:18px; /* Increased margin */
+    }
+
+    .block-container{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px; /* Increased gap */
+      margin-top:12px; /* Increased margin */
+      margin-bottom:20px; /* Increased margin */
+    }
+    .block-item{
+      background:var(--card-soft-bg);
+      border:1px solid rgba(150,160,220,0.3);
+      border-radius:var(--radius-sm);
+      padding:8px 14px; /* Increased padding */
+      font-size:1rem;
+      color:var(--accent-yello);
+      box-shadow:0 0 8px rgba(255,226,95,0.2);
+    }
+    .block-item.aux{color:var(--accent-pink);}
+    .block-item.verb{color:var(--accent-cyan);}
+    .block-item.subj{color:var(--accent-green);}
+    .block-item.rest{color:white;}
+
+    .super-tip{
+      background:rgba(255,226,95,0.08);
+      border-left:4px solid var(--accent-yello);
+      padding:18px 22px; /* Increased padding */
+      border-radius:var(--radius-md);
+      margin-top:24px; /* Increased margin */
+      margin-bottom:24px; /* Increased margin */
+      font-size:1rem;
+      color:var(--accent-yello);
+      line-height:1.6;
+    }
+    .super-tip strong{
+      color:white;
+      text-shadow:0 0 8px rgba(255,255,255,0.5);
+    }
+
+    .micro-practice-section{
+      background:var(--card-soft-bg);
+      border:1px solid rgba(78,242,255,0.3);
+      border-radius:var(--radius-md);
+      padding:24px; /* Increased padding */
+      margin-top:28px; /* Increased margin */
+      margin-bottom:28px; /* Increased margin */
+    }
+    .micro-practice-section .sub-title{
+      margin-top:0;
+      margin-bottom:16px; /* Increased margin */
+      color:var(--accent-cyan);
+    }
+    .micro-practice-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+      gap:16px; /* Increased gap */
+      margin-bottom:20px; /* Increased margin */
+    }
+    .micro-practice-item label{
+      display:block;
+      font-size:0.9rem;
+      color:var(--muted);
+      margin-bottom:8px; /* Increased margin */
+    }
+    .micro-practice-item input[type="text"],
+    .micro-practice-item select{
+      width:100%;
+      padding:10px 12px; /* Increased padding */
+      border-radius:var(--radius-sm);
+      border:1px solid rgba(120,120,255,0.4);
+      background:rgba(10,15,35,0.9);
+      color:white;
+      font-size:1rem;
+      transition:border-color var(--transition-fast);
+    }
+    .micro-practice-item input[type="text"]:focus,
+    .micro-practice-item select:focus{
+      border-color:var(--accent-cyan);
+      outline:none;
+      box-shadow:0 0 10px rgba(78,242,255,0.4);
+    }
+    .micro-practice-item input::placeholder{
+      color:rgba(255,255,255,0.4);
+    }
+
+    .action-btn{
+      padding:12px 24px; /* Increased padding */
+      border-radius:var(--radius-md);
+      background:linear-gradient(90deg, var(--accent-pink), var(--accent-purple));
+      border:none;
+      color:white;
+      font-size:1.1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:all var(--transition-med);
+      box-shadow:0 0 15px rgba(255,47,146,0.4);
+      margin-top:20px; /* Increased margin */
+      display:inline-block;
+    }
+    .action-btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 0 25px rgba(255,47,146,0.6);
+    }
+    .action-btn.secondary{
+      background:var(--card-soft-bg);
+      border:1px solid var(--accent-cyan);
+      color:var(--accent-cyan);
+      box-shadow:0 0 10px rgba(78,242,255,0.3);
+    }
+    .action-btn.secondary:hover{
+      background:rgba(4,10,40,0.9);
+      box-shadow:0 0 20px rgba(78,242,255,0.5);
+    }
+
+    .feedback-message{
+      margin-top:18px; /* Increased margin */
+      font-size:1rem;
+      font-weight:600;
+      text-align:center;
+      padding:10px;
+      border-radius:var(--radius-sm);
+      min-height:40px;
+    }
+
+    /* Writing Area */
+    .writing-area{
+      background:var(--card-soft-bg);
+      border:1px solid var(--accent-purple);
+      border-radius:var(--radius-md);
+      padding:24px; /* Increased padding */
+      margin-top:28px; /* Increased margin */
+      margin-bottom:28px; /* Increased margin */
+    }
+    .writing-area textarea{
+      width:100%;
+      min-height:180px; /* Increased height */
+      padding:15px; /* Increased padding */
+      border-radius:var(--radius-sm);
+      border:1px solid rgba(170,93,255,0.5);
+      background:rgba(10,15,35,0.9);
+      color:white;
+      font-size:1.05rem;
+      line-height:1.6;
+      resize:vertical;
+      transition:border-color var(--transition-fast);
+    }
+    .writing-area textarea:focus{
+      border-color:var(--accent-purple);
+      outline:none;
+      box-shadow:0 0 12px rgba(170,93,255,0.4);
+    }
+    .char-counter{
+      font-size:0.85rem;
+      color:var(--muted);
+      text-align:right;
+      margin-top:8px; /* Increased margin */
+    }
+
+    /* Audio Practice */
+    .audio-practice-section{
+      background:var(--card-soft-bg);
+      border:1px solid var(--accent-pink);
+      border-radius:var(--radius-md);
+      padding:24px; /* Increased padding */
+      margin-top:28px; /* Increased margin */
+      margin-bottom:28px; /* Increased margin */
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:20px; /* Increased gap */
+      text-align:center;
+    }
+    .record-btn{
+      width:80px;height:80px;
+      border-radius:50%;
+      background:radial-gradient(circle, #ff2f92 0%, #a2005e 100%);
+      border:none;
+      box-shadow:0 0 20px rgba(255,47,146,0.6);
+      cursor:pointer;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:4px;
+      transition:all var(--transition-med);
+      position:relative;
+    }
+    .record-btn:hover{
+      transform:scale(1.05);
+      box-shadow:0 0 30px rgba(255,47,146,0.8);
+    }
+    .record-btn.recording{
+      background:radial-gradient(circle, #ff8aa8 0%, #ff2f92 100%);
+      box-shadow:0 0 30px rgba(255,47,146,0.8), 0 0 0 8px rgba(255,47,146,0.3);
+      animation:pulse 1.5s infinite alternate;
+    }
+    @keyframes pulse{
+      from{box-shadow:0 0 30px rgba(255,47,146,0.8), 0 0 0 8px rgba(255,47,146,0.3);}
+      to{box-shadow:0 0 40px rgba(255,47,146,1), 0 0 0 12px rgba(255,47,146,0.5);}
+    }
+    .record-btn .dot{font-size:1.8rem;}
+    .record-btn .text{font-size:0.85rem;color:white;font-weight:600;}
+    .audio-status{
+      font-size:0.95rem;
+      color:var(--muted);
+      margin-top:10px; /* Increased margin */
+      max-width:80%;
+    }
+    .delete-btn{
+      background:none;
+      border:none;
+      color:rgba(255,255,255,0.5);
+      font-size:0.8rem;
+      margin-top:10px; /* Increased margin */
+      cursor:pointer;
+      text-decoration:underline;
+    }
+    .delete-btn:hover{
+      color:white;
+    }
+
+    /* Footer Navigation */
+    .footer-nav{
+      display:flex;
+      justify-content:space-between;
+      margin-top:32px; /* Increased margin */
+      margin-bottom:24px; /* Increased margin */
+      gap:16px; /* Increased gap */
+    }
+    .footer-nav .primary-btn, .footer-nav .secondary-btn{
+      flex:1;
+      text-align:center;
+    }
+
+    /* Export Bar */
+    .export-bar{
+      background:var(--card-soft-bg);
+      border:1px solid rgba(100,110,180,0.3);
+      border-radius:var(--radius-md);
+      padding:16px 20px; /* Increased padding */
+      margin-top:24px; /* Increased margin */
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:12px; /* Increased gap */
+      font-size:0.9rem;
+      color:var(--muted);
+    }
+    .export-bar span{
+      flex-shrink:0;
+    }
+
+    /* Footer Meta */
+    .footer-meta{
+      text-align:center;
+      font-size:0.8rem;
+      color:rgba(255,255,255,0.4);
+      margin-top:32px; /* Increased margin */
+      padding-top:16px;
+      border-top:1px dashed rgba(255,255,255,0.1);
+    }
+    .footer-meta .brand{
+      color:var(--accent-cyan);
+      font-weight:600;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .header-main{flex-direction:column;text-align:center;}
+      .tabs{flex-direction:column;align-items:stretch;}
+      .tab{justify-content:center;}
+      .footer-nav{flex-direction:column;}
+      .export-bar{flex-direction:column;text-align:center;}
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="neon-header">
+    <div class="header-main">
+      <div class="teacher-orb"></div>
+      <div>
+        <h1 class="brand-title">NEXTATION</h1>
+        <p class="brand-sub">Sua jornada para o inglês fluente</p>
+      </div>
+    </div>
+    <h2 class="lesson-title">🌟 Past Continuous: Ações em Andamento no Passado 🌟</h2>
+    <div class="controls-row">
+      <button class="small-btn" onclick="window.print()">📄 Exportar em PDF</button>
+      <button class="small-btn" onclick="copyToSpreadsheet()">📋 Copiar Conteúdo</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="overview" onclick="showTab('overview')">🧠 Overview</button>
+    <button class="tab" data-tab="i-was-studying" onclick="showTab('i-was-studying')">📚 I was studying</button>
+    <button class="tab" data-tab="they-were-talking" onclick="showTab('they-were-talking')">📞 They were talking</button>
+    <button class="tab" data-tab="she-was-cooking" onclick="showTab('she-was-cooking')">🍳 She was cooking</button>
+    <button class="tab" data-tab="practice-time" onclick="showTab('practice-time')">✍️ Practice Time!</button>
+    <button class="tab" data-tab="talk-it-out" onclick="showTab('talk-it-out')">🗣️ Talk it Out!</button>
+  </nav>
+
+  <main class="lesson-content">
+    <!-- TAB 1: Overview -->
+    <section id="tab-overview" class="card-inner">
+      <h3 class="section-title">🧠 Overview: Past Continuous – Ação em Andamento no Passado</h3>
+      <p class="section-sub">
+        O Past Continuous (ou Past Progressive) é o tempo verbal que usamos para falar de ações que estavam
+        acontecendo em um momento específico no passado. Pense nele como uma "foto" de uma cena em progresso.
+      </p>
+
+      <div class="content-block">
+        <h4 class="sub-title">💡 A Lógica para o Cérebro Brasileiro: "Estava Fazendo"</h4>
+        <p>
+          No português, usamos <strong>"estava + gerúndio (-ndo)"</strong> para expressar essa ideia:
+          "Eu estava estudando", "Eles estavam conversando". No inglês, a lógica é a mesma, mas com blocos específicos:
+        </p>
+        <p>
+          <strong>É nosso:</strong> Imagine que você está descrevendo uma cena de um filme que já passou. O que os personagens
+          <em>estavam fazendo</em> naquele momento? É exatamente para isso que serve o Past Continuous!
+        </p>
+        <p>
+          Ele mostra que a ação não foi rápida e pontual (como no Past Simple), mas sim que ela tinha uma duração,
+          estava "em andamento" quando você a observou ou quando outra coisa aconteceu.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h4 class="sub-title">🏗️ A Estrutura Mágica: WAS/WERE + VERB-ING</h4>
+        <p>Para formar o Past Continuous, precisamos de dois blocos principais:</p>
+        <ul>
+          <li><strong>O verbo "to be" no passado:</strong>
+            <ul>
+              <li><strong>WAS</strong> para <strong>I, He, She, It</strong> (singular)</li>
+              <li><strong>WERE</strong> para <strong>You, We, They</strong> (plural)</li>
+            </ul>
+          </li>
+          <li><strong>O verbo principal com -ING:</strong> (o gerúndio, igual ao nosso "-ndo")</li>
+        </ul>
+        <p>
+          <span class="block-item subj">Subject</span> + <span class="block-item aux">WAS / WERE</span> + <span class="block-item verb">Verb-ING</span> + <span class="block-item rest">Rest of the sentence</span>
+        </p>
+        <p>
+          <strong>Atenção ADHD:</strong> O "WAS/WERE" é o seu auxiliar aqui. Ele já indica o passado e quem está fazendo a ação. O "-ING" indica que a ação estava em progresso. Juntos, eles formam a "foto em movimento" do passado.
+        </p>
+      </div>
+
+      <div class="super-tip">
+        <strong>Dica NEXTATION:</strong> Pense no Past Continuous como uma "câmera lenta" do passado. Você não só vê o que aconteceu, mas como estava acontecendo!
+      </div>
+
+      <div class="micro-practice-section">
+        <h4 class="sub-title">🎯 Micro-Prática: Monte sua Frase no Past Continuous!</h4>
+        <p>Escolha os blocos e forme uma frase. Depois, escreva a frase completa.</p>
+        <div class="micro-practice-grid">
+          <div class="micro-practice-item">
+            <label for="ex-subj">1. Sujeito:</label>
+            <select id="ex-subj">
+              <option value="">Escolha</option>
+              <option value="I">I</option>
+              <option value="You">You</option>
+              <option value="He">He</option>
+              <option value="She">She</option>
+              <option value="We">We</option>
+              <option value="They">They</option>
+            </select>
+          </div>
+          <div class="micro-practice-item">
+            <label for="ex-aux">2. Auxiliar (Was/Were):</label>
+            <select id="ex-aux">
+              <option value="">Escolha</option>
+              <option value="was">was</option>
+              <option value="were">were</option>
+            </select>
+          </div>
+          <div class="micro-practice-item">
+            <label for="ex-verb">3. Verbo (-ing):</label>
+            <select id="ex-verb">
+              <option value="">Escolha</option>
+              <option value="eating">eating</option>
+              <option value="playing">playing</option>
+              <option value="reading">reading</option>
+              <option value="working">working</option>
+            </select>
+          </div>
+          <div class="micro-practice-item">
+            <label for="ex-rest">4. Complemento:</label>
+            <select id="ex-rest">
+              <option value="">Escolha</option>
+              <option value="pizza">pizza</option>
+              <option value="a book">a book</option>
+              <option value="at home">at home</option>
+              <option value="soccer">soccer</option>
+            </select>
+          </div>
+        </div>
+        <div class="micro-practice-item full-width">
+          <label for="ex-sentence">5. Escreva a frase completa:</label>
+          <input type="text" id="ex-sentence" placeholder="Sua frase aqui..." />
+        </div>
+        <button class="action-btn" onclick="checkOverviewExercise()">Verificar Frase</button>
+        <div id="ex-feedback" class="feedback-message"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: I was studying last night. -->
+    <section id="tab-i-was-studying" class="card-inner">
+      <h3 class="section-title">📚 I was studying last night.</h3>
+      <p class="section-sub">
+        Vamos desmembrar a frase para entender como o Past Continuous funciona na prática.
+      </p>
+
+      <div class="content-block">
+        <div class="example-en">
+          <button class="speaker-btn" onclick="speak('I was studying last night.')">🔊</button>
+          I was studying last night.
+        </div>
+        <div class="example-pt">Eu estava estudando ontem à noite.</div>
+
+        <div class="block-container">
+          <span class="block-item subj">I</span>
+          <span class="block-item aux">was studying</span>
+          <span class="block-item rest">last night</span>
+        </div>
+
+        <h4 class="sub-title">💡 Por que "was studying"?</h4>
+        <p>
+          Aqui, o "was" é o passado do "to be" para "I". Ele indica que a ação já passou.
+          O "studying" (verbo "study" + -ing) mostra que a ação de estudar estava em andamento.
+          Juntos, eles pintam a imagem de você em meio aos estudos, não apenas que você estudou (Past Simple).
+        </p>
+        <p>
+          <strong>É nosso:</strong> Em português, diríamos "Eu <strong>estava estudando</strong>". O "estava" e o "-ndo" são inseparáveis para essa ideia. No inglês, "was" e "-ing" fazem a mesma mágica!
+        </p>
+      </div>
+
+      <div class="micro-practice-section">
+        <h4 class="sub-title">✍️ Pratique: "Eu estava..."</h4>
+        <p>Complete os espaços para formar a frase corretamente.</p>
+        <div class="micro-practice-grid">
+          <div class="micro-practice-item">
+            <label for="mp1-1">1. Sujeito:</label>
+            <input type="text" id="mp1-1" value="I" disabled />
+          </div>
+          <div class="micro-practice-item">
+            <label for="mp1-2">2. Verbo "to be" no passado:</label>
+            <input type="text" id="mp1-2" placeholder="was/were" />
+          </div>
+          <div class="micro-practice-item">
+            <label for="mp1-3">3. Verbo principal com -ing:</label>
+            <input type="text" id="mp1-3" placeholder="studying" />
+          </div>
+          <div class="micro-practice-item">
+            <label for="mp1-4">4. Complemento:</label>
+            <input type="text" id="mp1-4" placeholder="last night" />
+          </div>
+        </div>
+        <button class="action-btn" onclick="checkMicroPractice('mp1', ['I', 'was', 'studying', 'last night'], 'I was studying last night.')">Verificar</button>
+        <div id="mp1-feedback" class="feedback-message"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: They were talking on the phone. -->
+    <section id="tab-they-were-talking" class="card-inner">
+      <h3 class="section-title">📞 They were talking on the phone.</h3>
+      <p class="section-sub">
+        Agora, com um sujeito no plural, a forma do "to be" muda, mas a ideia de ação em progresso continua.
+      </p>
+
+      <div class="content-block">
+        <div class="example-en">
+          <button class="speaker-btn" onclick="speak('They were talking on the phone.')">🔊</button>
+          They were talking on the phone.
+        </div>
+        <div class="example-pt">Eles estavam conversando ao telefone.</div>
+
+        <div class="block-container">
+          <span class="block-item subj">They</span>
+          <span class="block-item aux">were talking</span>
+          <span class="block-item rest">on the phone</span>
+        </div>
+
+        <h4 class="sub-title">💡 Por que "were talking"?</h4>
+        <p>
+          Para "They" (eles/elas), usamos "were" como a forma passada do "to be". O "talking" (verbo "talk" + -ing)
+          indica que a conversa estava acontecendo, não que ela terminou rapidamente.
+        </p>
+        <p>
+          <strong>Imagine que:</strong> Você ligou para eles, mas a linha estava ocupada porque "eles estavam conversando".
+          A ação de conversar estava em progresso quando você tentou ligar.
+        </p>
+      </div>
+
+      <div class="micro-practice-section">
+        <h4 class="sub-title">✍️ Pratique: "Eles estavam..."</h4>
+        <p>Complete os espaços para formar a frase corretamente.</p>
+        <div class="micro-practice-grid">
+          <div class="micro-practice-item">
+            <label for="mp2-1">1. Sujeito:</label>
+            <input type="text" id="mp2-1" value="They" disabled />
+          </div>
+          <div class="micro-practice-item">
+            <label for="mp2-2">2. Verbo "to be" no passado:</label>
+            <input type="text" id="mp2-2" placeholder="was/were" />
+          </div>
+          <div class="micro-practice-item">
+            <label for="mp2-3">3. Verbo principal com -ing:</label>
+            <input type="text" id="mp2-3" placeholder="talking" />
+          </div>
+          <div class="micro-practice-item">
+            <label for="mp2-4">4. Complemento:</label>
+            <input type="text" id="mp2-4" placeholder="on the phone" />
+          </div>
+        </div>
+        <button class="action-btn" onclick="checkMicroPractice('mp2', ['They', 'were', 'talking', 'on the phone'], 'They were talking on the phone.')">Verificar</button>
+        <div id="mp2-feedback" class="feedback-message"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: She was cooking dinner. -->
+    <section id="tab-she-was-cooking" class="card-inner">
+      <h3 class="section-title">🍳 She was cooking dinner.</h3>
+      <p class="section-sub">
+        Mais um exemplo com sujeito singular, reforçando o uso de "was" para a ação em andamento.
+      </p>
+
+      <div class="content-block">
+        <div class="example-en">
+          <button class="speaker-btn" onclick="speak('She was cooking dinner.')">🔊</button>
+          She was cooking dinner.
+        </div>
+        <div class="example-pt">Ela estava cozinhando o jantar.</div>
+
+        <div class="block-container">
+          <span class="block-item subj">She</span>
+          <span class="block-item aux">was cooking</span>
+          <span class="block-item rest">dinner</span>
+        </div>
+
+        <h4 class="sub-title">💡 Por que "was cooking"?</h4>
+        <p>
+          Com "She" (ela), usamos "was" novamente. O "cooking" (verbo "cook" + -ing) nos diz que a ação de cozinhar
+          estava em progresso. Talvez quando alguém chegou em casa, ela ainda estava na cozinha.
+        </p>
+        <p>
+          <strong>É nosso:</strong> Pense em "Ela <strong>estava cozinhando</strong> quando a campainha tocou".
+          A ação de cozinhar não parou, ela foi interrompida ou continuou enquanto outra coisa acontecia.
+        </p>
+      </div>
+
+      <div class="micro-practice-section">
+        <h4 class="sub-title">✍️ Pratique: "Ela estava..."</h4>
+        <p>Complete os espaços para formar a frase corretamente.</p>
+        <div class="micro-practice-grid">
+          <div class="micro-practice-item">
+            <label for="mp3-1">1. Sujeito:</label>
+            <input type="text" id="mp3-1" value="She" disabled />
+          </div>
+          <div class="micro-practice-item">
+            <label for="mp3-2">2. Verbo "to be" no passado:</label>
+            <input type="text" id="mp3-2" placeholder="was/were" />
+          </div>
+          <div class="micro-practice-item">
+            <label for="mp3-3">3. Verbo principal com -ing:</label>
+            <input type="text" id="mp3-3" placeholder="cooking" />
+          </div>
+          <div class="micro-practice-item">
+            <label for="mp3-4">4. Complemento:</label>
+            <input type="text" id="mp3-4" placeholder="dinner" />
+          </div>
+        </div>
+        <button class="action-btn" onclick="checkMicroPractice('mp3', ['She', 'was', 'cooking', 'dinner'], 'She was cooking dinner.')">Verificar</button>
+        <div id="mp3-feedback" class="feedback-message"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: Practice Time! -->
+    <section id="tab-practice-time" class="card-inner">
+      <h3 class="section-title">✍️ Practice Time! – Fixando o Past Continuous</h3>
+      <p class="section-sub">
+        Agora é a sua vez de formar frases completas no Past Continuous. Lembre-se da estrutura:
+        <strong>Subject + WAS/WERE + Verb-ING + Rest.</strong>
+      </p>
+
+      <div class="writing-area">
+        <h4 class="sub-title">Exercício 1: Transforme as frases para o Past Continuous.</h4>
+        <p>Escreva a frase completa em inglês, usando o Past Continuous.</p>
+        <div class="content-block">
+          <label for="write-ex1-1">1. (I / watch / TV / when you called.)</label>
+          <input type="text" id="write-ex1-1" placeholder="Sua resposta aqui..." />
+        </div>
+        <div class="content-block">
+          <label for="write-ex1-2">2. (They / play / video games / all afternoon.)</label>
+          <input type="text" id="write-ex1-2" placeholder="Sua resposta aqui..." />
+        </div>
+        <div class="content-block">
+          <label for="write-ex1-3">3. (He / read / a book / while she was sleeping.)</label>
+          <input type="text" id="write-ex1-3" placeholder="Sua resposta aqui..." />
+        </div>
+        <div class="content-block">
+          <label for="write-ex1-4">4. (We / work / on the project / at 10 AM.)</label>
+          <input type="text" id="write-ex1-4" placeholder="Sua resposta aqui..." />
+        </div>
+        <div class="content-block">
+          <label for="write-ex1-5">5. (The dog / bark / loudly / during the storm.)</label>
+          <input type="text" id="write-ex1-5" placeholder="Sua resposta aqui..." />
+        </div>
+        <button class="action-btn" onclick="checkWritingExercise1()">Verificar Exercício</button>
+        <div id="write-ex1-feedback" class="feedback-message"></div>
+      </div>
+
+      <div class="writing-area">
+        <h4 class="sub-title">Exercício 2: Crie suas próprias frases!</h4>
+        <p>Pense em 3 ações que você ou alguém estava fazendo em um momento específico no passado e escreva-as aqui.</p>
+        <textarea id="write-area" placeholder="Escreva suas frases aqui. Ex: I was listening to music at 8 PM."></textarea>
+        <div id="char-counter" class="char-counter">0 caracteres</div>
+      </div>
+    </section>
+
+    <!-- TAB 6: Talk it Out! -->
+    <section id="tab-talk-it-out" class="card-inner">
+      <h3 class="section-title">🗣️ Talk it Out! – Pratique sua Fluência no Past Continuous</h3>
+      <p class="section-sub">
+        A melhor forma de fixar um tempo verbal é usá-lo! Clique no botão abaixo e
+        comprometa-se a falar em voz alta frases no Past Continuous por pelo menos 30 segundos.
+      </p>
+
+      <div class="audio-practice-section">
+        <button id="record-btn" class="record-btn" onclick="toggleRecord()">
+          <span id="record-dot" class="dot">⏺️</span>
+          <span id="record-text" class="text">Marcar momento de prática</span>
+        </button>
+        <div id="audio-status" class="audio-status">
+          Nenhum áudio real é gravado – use o botão como compromisso de prática em voz alta. 🎧
+        </div>
+        <button class="delete-btn" onclick="resetPractice()">Resetar status de prática</button>
+      </div>
+
+      <div class="super-tip">
+        <strong>Dica NEXTATION para a fala:</strong> Descreva o que você estava fazendo ontem à noite, no fim de semana passado,
+        ou o que seus amigos/família estavam fazendo. Quanto mais você pratica, mais natural fica!
+      </div>
+    </section>
+  </main>
+
+  <div class="footer-nav">
+    <button class="secondary-btn" onclick="prevTab()">⬅️ Voltar aba</button>
+    <button class="primary-btn" onclick="nextTab()">Próxima aba ➡️</button>
+  </div>
+
+  <div class="export-bar">
+    <span>📋 Copiar para planilha:</span>
+    <button class="small-btn" onclick="copyToSpreadsheet()">Copiar texto da lição</button>
+    <span>• 📄 PDF: use o botão “Exportar em PDF” no topo (print do navegador).</span>
+  </div>
+
+  <footer class="footer-meta">
+    Criado para o app futurista <span class="brand">NEXTATION</span> – Past Continuous explicado para o cérebro brasileiro. É nosso. 🚀
+  </footer>
+</div>
+
+<script>
+  const tabOrder = ['overview','i-was-studying','they-were-talking','she-was-cooking','practice-time','talk-it-out'];
+
+  function showTab(id){
+    document.querySelectorAll('.card-inner').forEach(el => el.style.display='none');
+    const target = document.getElementById('tab-'+id);
+    if(target) target.style.display='block';
+
+    document.querySelectorAll('.tab').forEach(t=>{
+      const isActive = t.dataset.tab === id;
+      t.classList.toggle('active', isActive);
+      if(isActive) t.classList.add('completed'); // Mark tab as completed when visited
+      t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+  }
+
+  function nextTab(){
+    const active = document.querySelector('.tab.active');
+    if(!active) return;
+    const idx = tabOrder.indexOf(active.dataset.tab);
+    if(idx < tabOrder.length-1) showTab(tabOrder[idx+1]);
+  }
+
+  function prevTab(){
+    const active = document.querySelector('.tab.active');
+    if(!active) return;
+    const idx = tabOrder.indexOf(active.dataset.tab);
+    if(idx > 0) showTab(tabOrder[idx-1]);
+  }
+
+  function speak(text){
+    if(!('speechSynthesis' in window)){
+      alert('Seu navegador não suporta áudio (SpeechSynthesis).');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.98;
+    u.pitch = 1.0;
+    window.speechSynthesis.speak(u);
+  }
+
+  function normalizeSimple(str){
+    if(!str) return '';
+    var out = str.toLowerCase();
+    if(out.charAt(out.length-1) === '?' || out.charAt(out.length-1) === '.'){
+      out = out.slice(0,-1);
+    }
+    out = out.replace(/\s\s+/g, ' '); // Replace multiple spaces with single space
+    out = out.trim();
+    return out;
+  }
+
+  // Overview Exercise
+  function checkOverviewExercise(){
+    var subj = document.getElementById('ex-subj').value;
+    var aux = document.getElementById('ex-aux').value;
+    var verb = document.getElementById('ex-verb').value;
+    var rest = document.getElementById('ex-rest').value;
+    var sentence = document.getElementById('ex-sentence').value;
+    var feedback = document.getElementById('ex-feedback');
+
+    if(!subj || !aux || !verb || !rest){
+      feedback.textContent = 'Escolha todos os blocos: sujeito, auxiliar (was/were), verbo (-ing) e complemento.';
+      feedback.style.color = '#ffe25f';
+      return;
+    }
+    if(!sentence || !sentence.trim()){
+      feedback.textContent = 'Agora escreva a frase completa em inglês.';
+      feedback.style.color = '#ffe25f';
+      return;
+    }
+
+    var target = subj + ' ' + aux + ' ' + verb + ' ' + rest + '.';
+    var userNorm = normalizeSimple(sentence);
+    var targetNorm = normalizeSimple(target);
+
+    if(userNorm === targetNorm){
+      feedback.textContent = 'Perfeito! "' + target + '" – blocos na ordem certa. ✅';
+      feedback.style.color = '#4dff9b';
+    }else{
+      feedback.textContent = 'Quase. Modelo esperado: ' + target;
+      feedback.style.color = '#ff8aa8';
+    }
+  }
+
+  // Micro Practice Check Function for individual tabs
+  function checkMicroPractice(exerciseId, correctAnswers, fullSentence) {
+    let allCorrect = true;
+    const inputs = [];
+    for (let i = 1; i <= correctAnswers.length; i++) {
+      const input = document.getElementById(`${exerciseId}-${i}`);
+      inputs.push(input);
+      if (input && normalizeSimple(input.value) !== normalizeSimple(correctAnswers[i-1])) {
+        allCorrect = false;
+      }
+    }
+    const feedback = document.getElementById(`${exerciseId}-feedback`);
+
+    if (feedback) {
+      if (allCorrect) {
+        feedback.textContent = `Perfeito! "${fullSentence}" ✅`;
+        feedback.style.color = '#4dff9b';
+      } else {
+        feedback.textContent = `Quase. Tente novamente. A frase completa é: "${fullSentence}"`;
+        feedback.style.color = '#ff8aa8';
+      }
+    }
+  }
+
+  // Writing Exercise 1: Transform sentences
+  function checkWritingExercise1(){
+    const q1 = document.getElementById('write-ex1-1').value;
+    const q2 = document.getElementById('write-ex1-2').value;
+    const q3 = document.getElementById('write-ex1-3').value;
+    const q4 = document.getElementById('write-ex1-4').value;
+    const q5 = document.getElementById('write-ex1-5').value;
+    const feedback = document.getElementById('write-ex1-feedback');
+
+    const targets = [
+      'I was watching TV when you called.',
+      'They were playing video games all afternoon.',
+      'He was reading a book while she was sleeping.',
+      'We were working on the project at 10 AM.',
+      'The dog was barking loudly during the storm.'
+    ];
+
+    let allCorrect = true;
+    const userAnswers = [q1, q2, q3, q4, q5];
+    for(let i=0; i<targets.length; i++){
+      if(normalizeSimple(userAnswers[i]) !== normalizeSimple(targets[i])){
+        allCorrect = false;
+        break;
+      }
+    }
+
+    if(allCorrect){
+      feedback.textContent = 'Excelente! Todas as frases estão corretas no Past Continuous. ✅';
+      feedback.style.color = '#4dff9b';
+    }else{
+      feedback.textContent = 'Algumas respostas estão incorretas. Revise a estrutura (was/were + verb-ing).';
+      feedback.style.color = '#ff8aa8';
+    }
+  }
+
+
+  const writeArea = document.getElementById('write-area');
+  const counterEl = document.getElementById('char-counter');
+  if(writeArea && counterEl){
+    writeArea.addEventListener('input', () => {
+      counterEl.textContent = writeArea.value.length + ' caracteres';
+    });
+  }
+
+  let recording = false;
+  function toggleRecord(){
+    recording = !recording;
+    const btn = document.getElementById('record-btn');
+    const txt = document.getElementById('record-text');
+    const dot = document.getElementById('record-dot');
+    const status = document.getElementById('audio-status');
+    if(!btn || !txt || !dot || !status) return;
+
+    if(recording){
+      btn.classList.add('recording');
+      dot.textContent = '🔴';
+      txt.textContent = 'Praticando agora...';
+      status.innerHTML = 'Momento de prática: fale em voz alta suas frases no Past Continuous. Use: <strong>was studying, were talking, was cooking</strong> e outros que você souber! 🎧';
+    }else{
+      btn.classList.remove('recording');
+      dot.textContent = '⏺️';
+      txt.textContent = 'Marcar momento de prática';
+      status.textContent = 'Prática pausada. Clique de novo quando quiser focar na fala.';
+    }
+  }
+
+  function resetPractice(){
+    recording = false;
+    const btn = document.getElementById('record-btn');
+    const txt = document.getElementById('record-text');
+    const dot = document.getElementById('record-dot');
+    const status = document.getElementById('audio-status');
+    if(!btn || !txt || !dot || !status) return;
+
+    btn.classList.remove('recording');
+    dot.textContent = '⏺️';
+    txt.textContent = 'Marcar momento de prática';
+    status.innerHTML = 'Nenhum áudio real é gravado – use o botão como compromisso de prática em voz alta. 🎧';
+  }
+
+  function copyToSpreadsheet(){
+    const text = collectLessonText();
+    if(!navigator.clipboard){
+      alert('Seu navegador não permite cópia automática. Selecione o texto manualmente.');
+      return;
+    }
+    navigator.clipboard.writeText(text).then(()=>{
+      alert('Conteúdo copiado! Cole (Ctrl+V) na sua planilha.');
+    }).catch(()=>{
+      alert('Não foi possível copiar automaticamente. Selecione e copie manualmente.');
+    });
+  }
+
+  function collectLessonText(){
+    const blocks = [];
+    document.querySelectorAll('.card-inner').forEach(inner=>{
+      const clone = inner.cloneNode(true);
+      // Remove interactive elements and non-content parts from the cloned content
+      clone.querySelectorAll('button, input, textarea, select, label, .micro-practice-section, .super-tip, .char-counter, .feedback-message, .controls-row, .export-bar, .footer-nav, .footer-meta, .neon-header, .tabs, .app, .block-container, .example-en, .example-pt, .section-sub, .section-title, .sub-title, .exercise-section').forEach(el=>el.remove());
+      // Clean up extra spaces/newlines
+      let cleanedText = clone.innerText.trim();
+      cleanedText = cleanedText.replace(/\s{2,}/g, ' '); // Replace multiple spaces with single space
+      cleanedText = cleanedText.replace(/\n\s*\n/g, '\n\n'); // Replace multiple newlines with double newline
+      blocks.push(cleanedText);
+    });
+    return blocks.join('\n\n-----------------------------\n\n');
+  }
+
+  // Initial tab display
+  document.addEventListener('DOMContentLoaded', () => {
+    showTab('overview');
+  });
+</script>
+</body>
+</html>
